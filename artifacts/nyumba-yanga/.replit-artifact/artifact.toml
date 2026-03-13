@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Nyumba Yanga"
+version = "1.0.0"
+id = "artifacts/nyumba-yanga"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 20229
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/nyumba-yanga run dev"
+
+[services.env]
+PORT = "20229"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/nyumba-yanga", "run", "build"]
+publicDir = "artifacts/nyumba-yanga/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"

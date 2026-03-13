@@ -1,22 +1,28 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Nyumba Yanga API - All-in-one Zambian housing platform
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: properties
+    description: Property listings
+  - name: users
+    description: User management
+  - name: services
+    description: Services marketplace
+  - name: reels
+    description: Property reels / video feed
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +30,218 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /properties:
+    get:
+      operationId: getProperties
+      tags: [properties]
+      summary: List all properties
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [rent, buy, student]
+        - name: location
+          in: query
+          schema:
+            type: string
+        - name: minPrice
+          in: query
+          schema:
+            type: number
+        - name: maxPrice
+          in: query
+          schema:
+            type: number
+        - name: bedrooms
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of properties
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Property"
+    post:
+      operationId: createProperty
+      tags: [properties]
+      summary: Create a property listing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePropertyRequest"
+      responses:
+        "201":
+          description: Property created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Property"
+
+  /properties/{id}:
+    get:
+      operationId: getProperty
+      tags: [properties]
+      summary: Get a single property
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Property details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Property"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /properties/featured:
+    get:
+      operationId: getFeaturedProperties
+      tags: [properties]
+      summary: Get featured properties for home page
+      responses:
+        "200":
+          description: Featured properties
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Property"
+
+  /reels:
+    get:
+      operationId: getReels
+      tags: [reels]
+      summary: Get property reels/videos
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+            enum: [recommended, near_you, student, luxury, tips, services]
+      responses:
+        "200":
+          description: List of reels
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Reel"
+
+  /services:
+    get:
+      operationId: getServices
+      tags: [services]
+      summary: List available services
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+            enum: [builder, housekeeper, architect, plumber, electrician, mover, cleaner, painter]
+      responses:
+        "200":
+          description: List of services
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ServiceProvider"
+
+  /services/{id}:
+    get:
+      operationId: getService
+      tags: [services]
+      summary: Get a service provider
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Service provider details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServiceProvider"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /housing-plans:
+    get:
+      operationId: getHousingPlans
+      tags: [properties]
+      summary: Get architectural housing plans
+      parameters:
+        - name: bedrooms
+          in: query
+          schema:
+            type: integer
+        - name: style
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of housing plans
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HousingPlan"
+
+  /users/profile:
+    get:
+      operationId: getUserProfile
+      tags: [users]
+      summary: Get current user profile
+      responses:
+        "200":
+          description: User profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+
+  /stats:
+    get:
+      operationId: getStats
+      tags: [properties]
+      summary: Get platform statistics
+      responses:
+        "200":
+          description: Platform stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformStats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +252,306 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required:
+        - error
+        - message
+
+    Property:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        type:
+          type: string
+          enum: [rent, buy, student]
+        price:
+          type: number
+        bedrooms:
+          type: integer
+        bathrooms:
+          type: integer
+        location:
+          type: string
+        area:
+          type: string
+        city:
+          type: string
+        imageUrl:
+          type: string
+        images:
+          type: array
+          items:
+            type: string
+        landlordName:
+          type: string
+        landlordPhone:
+          type: string
+        landlordVerified:
+          type: boolean
+        isStudentFriendly:
+          type: boolean
+        isFeatured:
+          type: boolean
+        nearbySchools:
+          type: array
+          items:
+            type: string
+        nearbyHospitals:
+          type: array
+          items:
+            type: string
+        nearbyMalls:
+          type: array
+          items:
+            type: string
+        distanceToUniversity:
+          type: string
+        amenities:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - title
+        - description
+        - type
+        - price
+        - bedrooms
+        - bathrooms
+        - location
+        - area
+        - city
+        - landlordName
+        - landlordVerified
+        - isStudentFriendly
+        - isFeatured
+
+    CreatePropertyRequest:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        type:
+          type: string
+          enum: [rent, buy, student]
+        price:
+          type: number
+        bedrooms:
+          type: integer
+        bathrooms:
+          type: integer
+        location:
+          type: string
+        area:
+          type: string
+        city:
+          type: string
+        imageUrl:
+          type: string
+        isStudentFriendly:
+          type: boolean
+        amenities:
+          type: array
+          items:
+            type: string
+      required:
+        - title
+        - description
+        - type
+        - price
+        - bedrooms
+        - bathrooms
+        - location
+        - area
+        - city
+        - isStudentFriendly
+
+    Reel:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        videoUrl:
+          type: string
+        thumbnailUrl:
+          type: string
+        category:
+          type: string
+          enum: [recommended, near_you, student, luxury, tips, services]
+        propertyId:
+          type: integer
+        location:
+          type: string
+        price:
+          type: number
+        likes:
+          type: integer
+        views:
+          type: integer
+        creatorName:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - title
+        - description
+        - category
+        - likes
+        - views
+        - creatorName
+
+    ServiceProvider:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        category:
+          type: string
+          enum: [builder, housekeeper, architect, plumber, electrician, mover, cleaner, painter]
+        description:
+          type: string
+        rating:
+          type: number
+        reviewCount:
+          type: integer
+        priceFrom:
+          type: number
+        priceTo:
+          type: number
+        priceUnit:
+          type: string
+        location:
+          type: string
+        phone:
+          type: string
+        imageUrl:
+          type: string
+        isVerified:
+          type: boolean
+        completedJobs:
+          type: integer
+        specialties:
+          type: array
+          items:
+            type: string
+        availability:
+          type: string
+      required:
+        - id
+        - name
+        - category
+        - description
+        - rating
+        - reviewCount
+        - location
+        - isVerified
+        - completedJobs
+
+    HousingPlan:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        bedrooms:
+          type: integer
+        bathrooms:
+          type: integer
+        style:
+          type: string
+        floorArea:
+          type: number
+        price:
+          type: number
+        imageUrl:
+          type: string
+        architectName:
+          type: string
+        isPopular:
+          type: boolean
+      required:
+        - id
+        - title
+        - description
+        - bedrooms
+        - bathrooms
+        - style
+        - floorArea
+        - price
+        - architectName
+        - isPopular
+
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum: [tenant, landlord, builder, housekeeper, admin]
+        phone:
+          type: string
+        location:
+          type: string
+        isVerified:
+          type: boolean
+        memberSince:
+          type: string
+      required:
+        - id
+        - name
+        - email
+        - role
+        - isVerified
+
+    PlatformStats:
+      type: object
+      properties:
+        totalProperties:
+          type: integer
+        totalTenants:
+          type: integer
+        totalLandlords:
+          type: integer
+        totalServiceProviders:
+          type: integer
+        citiesCovered:
+          type: integer
+        monthlyRevenue:
+          type: number
+      required:
+        - totalProperties
+        - totalTenants
+        - totalLandlords
+        - totalServiceProviders
+        - citiesCovered
+        - monthlyRevenue

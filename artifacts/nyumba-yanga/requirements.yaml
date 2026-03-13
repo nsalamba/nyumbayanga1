@@ -1,0 +1,22 @@
+packages:
+  "framer-motion": "For premium page transitions and interactive micro-animations."
+  "date-fns": "For formatting dates nicely on property listings and reviews."
+  "clsx": "Utility for constructing className strings conditionally."
+  "tailwind-merge": "Utility to safely merge Tailwind classes."
+  "embla-carousel-react": "For smooth image galleries in property details."
+
+images:
+  - path: "artifacts/nyumba-yanga/public/images/hero-bg.png"
+    description: "Modern, luxury African home interior with elegant lighting and a view of a lush green garden, warm inviting tones, high quality architectural photography"
+    aspect_ratio: "16:9"
+  - path: "artifacts/nyumba-yanga/public/images/logo-icon.png"
+    description: "Minimalist modern geometric icon of a house roof intertwined with a leaf, deep royal blue and gold colors, flat design, transparent background"
+    aspect_ratio: "1:1"
+  - path: "artifacts/nyumba-yanga/public/images/avatar-placeholder.png"
+    description: "Elegant abstract gradient avatar background in soft gold and deep blue hues, smooth professional feel"
+    aspect_ratio: "1:1"
+
+notes:
+  - Hooks are imported directly from @workspace/api-client-react
+  - React Router (wouter) handles navigation
+  - ZMW is the default currency prefix for all monetary values
