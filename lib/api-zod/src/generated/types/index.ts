@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./createOpenaiConversationBody";
 export * from "./createPropertyRequest";
 export * from "./createPropertyRequestType";
 export * from "./errorResponse";
@@ -18,11 +19,16 @@ export * from "./getServicesCategory";
 export * from "./getServicesParams";
 export * from "./healthStatus";
 export * from "./housingPlan";
+export * from "./openaiConversation";
+export * from "./openaiConversationWithMessages";
+export * from "./openaiError";
+export * from "./openaiMessage";
 export * from "./platformStats";
 export * from "./property";
 export * from "./propertyType";
 export * from "./reel";
 export * from "./reelCategory";
+export * from "./sendOpenaiMessageBody";
 export * from "./serviceProvider";
 export * from "./serviceProviderCategory";
 export * from "./userProfile";

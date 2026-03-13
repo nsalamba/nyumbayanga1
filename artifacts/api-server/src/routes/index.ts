@@ -4,9 +4,9 @@ import propertiesRouter from "./properties";
 import servicesRouter from "./services";
 import reelsRouter from "./reels";
 import statsRouter from "./stats";
+import openaiRouter from "./openai/index";
 import { db } from "@workspace/db";
 import { housingPlansTable } from "@workspace/db/schema";
-import { sql } from "drizzle-orm";
 
 const router: IRouter = Router();
 
@@ -15,6 +15,7 @@ router.use("/properties", propertiesRouter);
 router.use("/services", servicesRouter);
 router.use("/reels", reelsRouter);
 router.use("/stats", statsRouter);
+router.use("/openai", openaiRouter);
 
 router.get("/housing-plans", async (req, res) => {
   try {

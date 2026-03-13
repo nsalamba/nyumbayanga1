@@ -6,6 +6,7 @@ import NotFound from "@/pages/not-found";
 
 // Components
 import { AppLayout } from "@/components/layout/AppLayout";
+import NyumbaMate from "@/components/NyumbaMate";
 
 // Pages
 import Home from "@/pages/Home";
@@ -15,6 +16,7 @@ import Reels from "@/pages/Reels";
 import Services from "@/pages/Services";
 import HousingPlans from "@/pages/HousingPlans";
 import Profile from "@/pages/Profile";
+import MapExplorer from "@/pages/MapExplorer";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -37,6 +39,7 @@ function Router() {
         <Route path="/services" component={Services} />
         <Route path="/housing-plans" component={HousingPlans} />
         <Route path="/profile" component={Profile} />
+        <Route path="/map" component={MapExplorer} />
         <Route component={NotFound} />
       </Switch>
     </AppLayout>
@@ -49,6 +52,7 @@ function App() {
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
           <Router />
+          <NyumbaMate />
         </WouterRouter>
         <Toaster />
       </TooltipProvider>

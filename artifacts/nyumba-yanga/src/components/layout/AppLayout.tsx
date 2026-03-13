@@ -7,7 +7,8 @@ import {
   Wrench, 
   User, 
   Menu,
-  Bell
+  Bell,
+  Map
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +20,7 @@ export function AppLayout({ children }: AppLayoutProps) {
   const [location] = useLocation();
 
   const isReelsPage = location === "/reels";
+  const isMapPage = location === "/map";
 
   return (
     <div className="min-h-screen bg-background flex flex-col w-full overflow-x-hidden">
@@ -45,6 +47,7 @@ export function AppLayout({ children }: AppLayoutProps) {
             <nav className="hidden md:flex items-center gap-8">
               <NavLink href="/" current={location}>Home</NavLink>
               <NavLink href="/properties" current={location}>Properties</NavLink>
+              <NavLink href="/map" current={location}>Map</NavLink>
               <NavLink href="/housing-plans" current={location}>Plans</NavLink>
               <NavLink href="/services" current={location}>Services</NavLink>
             </nav>
@@ -74,7 +77,7 @@ export function AppLayout({ children }: AppLayoutProps) {
       {/* Main Content Area */}
       <main className={cn(
         "flex-1 w-full max-w-7xl mx-auto",
-        isReelsPage ? "p-0" : "px-4 py-6 md:py-8 md:px-8 pb-24 md:pb-8"
+        (isReelsPage || isMapPage) ? "p-0" : "px-4 py-6 md:py-8 md:px-8 pb-24 md:pb-8"
       )}>
         {children}
       </main>
@@ -84,8 +87,8 @@ export function AppLayout({ children }: AppLayoutProps) {
         <nav className="flex items-center justify-around h-16 px-2">
           <MobileNavLink href="/" icon={<Home />} label="Home" current={location} />
           <MobileNavLink href="/properties" icon={<Search />} label="Search" current={location} />
+          <MobileNavLink href="/map" icon={<Map />} label="Map" current={location} />
           <MobileNavLink href="/reels" icon={<Clapperboard />} label="Reels" current={location} />
-          <MobileNavLink href="/services" icon={<Wrench />} label="Services" current={location} />
           <MobileNavLink href="/profile" icon={<User />} label="Profile" current={location} />
         </nav>
       </div>

@@ -71,6 +71,19 @@ artifacts-monorepo/
 ## Seed Data
 Run: `pnpm --filter @workspace/scripts run seed`
 
+## New Features Added (March 2026)
+- **MapExplorer page** (`/map`) — Interactive Leaflet map centered on Lusaka with:
+  - Property price markers from the API
+  - Toggle filters: Schools, Hospitals, Malls, Restaurants, Parks
+  - Search bar for amenities
+  - Bottom sheet list with tap-to-focus on map
+- **Nyumba Mate AI** — Floating AI chat button (bottom-right, all pages):
+  - Powered by OpenAI (gpt-5.2) via Replit AI Integrations
+  - Zambia-specific housing advice, price estimates, neighbourhood info
+  - Streaming SSE responses
+  - Conversation history stored in DB (conversations + messages tables)
+  - API: `POST /api/openai/conversations`, `POST /api/openai/conversations/:id/messages`
+
 ## Key Features
 - ZMW currency throughout
 - Verified landlord/provider badges
