@@ -10,15 +10,20 @@ import {
   Users,
   ShieldCheck,
   TrendingUp,
-  Wrench
+  Wrench,
+  Play,
+  Heart,
+  Clapperboard
 } from "lucide-react";
-import { useGetFeaturedProperties, useGetStats } from "@workspace/api-client-react";
+import { useGetFeaturedProperties, useGetStats, useGetReels } from "@workspace/api-client-react";
 import { PropertyCard } from "@/components/PropertyCard";
 import { Badge } from "@/components/ui/badge";
+import { formatZMW } from "@/lib/utils";
 
 export default function Home() {
   const { data: featuredProperties, isLoading: isPropertiesLoading } = useGetFeaturedProperties();
   const { data: stats, isLoading: isStatsLoading } = useGetStats();
+  const { data: reels, isLoading: isReelsLoading } = useGetReels({});
 
   return (
     <div className="flex flex-col gap-12 sm:gap-16 lg:gap-24 -mt-6 sm:-mt-8">
@@ -152,6 +157,105 @@ export default function Home() {
         <Link href="/properties" className="sm:hidden mt-6 flex items-center justify-center gap-2 w-full py-4 bg-secondary rounded-xl text-foreground font-medium">
           View All Properties <ArrowRight className="w-4 h-4" />
         </Link>
+      </section>
+
+      {/* Reels Section */}
+      <section className="px-4">
+        <div className="flex items-end justify-between mb-6">
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <div className="w-7 h-7 bg-primary/10 rounded-lg flex items-center justify-center">
+                <Clapperboard className="w-4 h-4 text-primary" />
+              </div>
+              <h2 className="text-3xl font-display font-bold text-foreground">Property Reels</h2>
+            </div>
+            <p className="text-muted-foreground">Swipe through homes across Zambia</p>
+          </div>
+          <Link href="/reels" className="flex items-center gap-1.5 text-primary font-medium hover:underline text-sm">
+            See All <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        {isReelsLoading ? (
+          <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2">
+            {[1, 2, 3, 4].map(i => (
+              <div key={i} className="w-44 h-72 bg-secondary/50 animate-pulse rounded-2xl shrink-0" />
+            ))}
+          </div>
+        ) : reels && reels.length > 0 ? (
+          <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2">
+            {reels.slice(0, 6).map((reel, idx) => (
+              <motion.div
+                key={reel.id}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.07 }}
+              >
+                <Link href="/reels">
+                  <div className="w-44 h-72 rounded-2xl overflow-hidden relative shrink-0 cursor-pointer group shadow-md hover:shadow-xl transition-shadow">
+                    <img
+                      src={reel.thumbnailUrl || `https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=700&fit=crop&sig=${reel.id}`}
+                      alt={reel.title}
+                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+
+                    {/* Play button */}
+                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30">
+                        <Play className="w-5 h-5 text-white ml-0.5" />
+                      </div>
+                    </div>
+
+                    {/* Price tag */}
+                    {reel.price && (
+                      <div className="absolute top-3 left-3">
+                        <span className="bg-primary/90 text-white text-[10px] font-bold px-2 py-1 rounded-lg backdrop-blur-sm">
+                          {formatZMW(reel.price)}
+                        </span>
+                      </div>
+                    )}
+
+                    {/* Bottom info */}
+                    <div className="absolute bottom-0 left-0 right-0 p-3 text-white">
+                      <p className="text-xs font-bold leading-tight line-clamp-2 mb-1.5">{reel.title}</p>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-1 text-white/70">
+                          <MapPin className="w-2.5 h-2.5" />
+                          <span className="text-[10px] truncate max-w-[70px]">{reel.location}</span>
+                        </div>
+                        <div className="flex items-center gap-1 text-white/70">
+                          <Heart className="w-2.5 h-2.5" />
+                          <span className="text-[10px]">{reel.likes}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+
+            {/* View All Card */}
+            <Link href="/reels">
+              <div className="w-44 h-72 rounded-2xl bg-primary/5 border-2 border-dashed border-primary/30 shrink-0 flex flex-col items-center justify-center gap-3 cursor-pointer hover:bg-primary/10 transition-colors group">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                  <Clapperboard className="w-6 h-6 text-primary" />
+                </div>
+                <div className="text-center px-3">
+                  <p className="text-sm font-bold text-primary">Watch All</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">Reels</p>
+                </div>
+                <ArrowRight className="w-4 h-4 text-primary" />
+              </div>
+            </Link>
+          </div>
+        ) : (
+          <div className="text-center py-10 bg-secondary/30 rounded-2xl border border-dashed border-border">
+            <Clapperboard className="w-10 h-10 text-muted-foreground mx-auto mb-2" />
+            <p className="text-muted-foreground text-sm">No reels available yet</p>
+          </div>
+        )}
       </section>
 
       {/* Services Promo */}
