@@ -5,6 +5,7 @@ import servicesRouter from "./services";
 import reelsRouter from "./reels";
 import statsRouter from "./stats";
 import openaiRouter from "./openai/index";
+import chatRouter from "./chat";
 import { db } from "@workspace/db";
 import { housingPlansTable } from "@workspace/db/schema";
 
@@ -16,6 +17,7 @@ router.use("/services", servicesRouter);
 router.use("/reels", reelsRouter);
 router.use("/stats", statsRouter);
 router.use("/openai", openaiRouter);
+router.use("/chat", chatRouter);
 
 router.get("/housing-plans", async (req, res) => {
   try {

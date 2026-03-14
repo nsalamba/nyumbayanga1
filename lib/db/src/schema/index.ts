@@ -4,3 +4,4 @@ export * from "./reels";
 export * from "./housing_plans";
 export * from "./conversations";
 export * from "./messages";
+export * from "./chat";

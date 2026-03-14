@@ -8,7 +8,8 @@ import {
   User, 
   Menu,
   Bell,
-  Map
+  Map,
+  MessageCircle
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -48,6 +49,7 @@ export function AppLayout({ children }: AppLayoutProps) {
               <NavLink href="/" current={location}>Home</NavLink>
               <NavLink href="/properties" current={location}>Properties</NavLink>
               <NavLink href="/map" current={location}>Map</NavLink>
+              <NavLink href="/messages" current={location}>Messages</NavLink>
               <NavLink href="/housing-plans" current={location}>Plans</NavLink>
               <NavLink href="/services" current={location}>Services</NavLink>
             </nav>
@@ -87,7 +89,7 @@ export function AppLayout({ children }: AppLayoutProps) {
         <nav className="flex items-center justify-around h-16 px-2">
           <MobileNavLink href="/" icon={<Home />} label="Home" current={location} />
           <MobileNavLink href="/properties" icon={<Search />} label="Search" current={location} />
-          <MobileNavLink href="/map" icon={<Map />} label="Map" current={location} />
+          <MobileNavLink href="/messages" icon={<MessageCircle />} label="Messages" current={location} />
           <MobileNavLink href="/reels" icon={<Clapperboard />} label="Reels" current={location} />
           <MobileNavLink href="/profile" icon={<User />} label="Profile" current={location} />
         </nav>

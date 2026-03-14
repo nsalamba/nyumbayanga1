@@ -1,21 +1,45 @@
-import React from "react";
-import { useRoute } from "wouter";
+import React, { useState } from "react";
+import { useRoute, useLocation } from "wouter";
 import { 
   MapPin, Bed, Bath, Square, ShieldCheck, 
-  Phone, MessageCircle, Calendar, Share2, Heart, 
-  ArrowLeft, CheckCircle2, GraduationCap, Building
+  MessageCircle, Calendar, Share2, Heart, 
+  ArrowLeft, CheckCircle2, GraduationCap, Building, Loader2
 } from "lucide-react";
 import { useGetProperty } from "@workspace/api-client-react";
 import { formatZMW } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import { CallButton } from "@/components/CallOverlay";
 
 export default function PropertyDetail() {
   const [, params] = useRoute("/properties/:id");
   const id = params?.id ? parseInt(params.id) : 0;
+  const [, navigate] = useLocation();
+  const [chatLoading, setChatLoading] = useState(false);
   
   const { data: property, isLoading, error } = useGetProperty(id, {
     query: { enabled: !!id }
   });
+
+  const openChat = async () => {
+    if (!property) return;
+    setChatLoading(true);
+    try {
+      const res = await fetch(`${import.meta.env.BASE_URL}api/chat/rooms`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          propertyId: id,
+          contactName: property.landlordName || "Property Owner",
+          contactRole: property.landlordVerified ? "Verified Landlord" : "Landlord",
+        }),
+      });
+      const room = await res.json();
+      navigate(`/messages/${room.id}`);
+    } catch {
+    } finally {
+      setChatLoading(false);
+    }
+  };
 
   if (isLoading) return (
     <div className="animate-pulse space-y-8">
@@ -238,14 +262,23 @@ export default function PropertyDetail() {
               </button>
               
               <div className="grid grid-cols-2 gap-3">
-                <button className="flex items-center justify-center gap-2 py-3 rounded-xl bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366]/20 font-medium transition-colors border border-[#25D366]/20">
-                  <MessageCircle className="w-5 h-5" />
-                  WhatsApp
+                <button
+                  onClick={openChat}
+                  disabled={chatLoading}
+                  className="flex items-center justify-center gap-2 py-3 rounded-xl bg-primary/10 text-primary hover:bg-primary/20 font-medium transition-colors border border-primary/20 disabled:opacity-60"
+                >
+                  {chatLoading ? (
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                  ) : (
+                    <MessageCircle className="w-5 h-5" />
+                  )}
+                  Message
                 </button>
-                <button className="flex items-center justify-center gap-2 py-3 rounded-xl bg-secondary text-foreground hover:bg-secondary/80 font-medium transition-colors">
-                  <Phone className="w-5 h-5" />
-                  Call
-                </button>
+                <CallButton
+                  contactName={property.landlordName || "Landlord"}
+                  contactRole={property.landlordVerified ? "Verified Landlord" : "Landlord"}
+                  className="w-full"
+                />
               </div>
             </div>
 
