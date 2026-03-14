@@ -19,6 +19,7 @@ import Profile from "@/pages/Profile";
 import MapExplorer from "@/pages/MapExplorer";
 import Messages from "@/pages/Messages";
 import ChatRoom from "@/pages/ChatRoom";
+import Payments from "@/pages/Payments";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -44,6 +45,7 @@ function Router() {
         <Route path="/map" component={MapExplorer} />
         <Route path="/messages" component={Messages} />
         <Route path="/messages/:id" component={ChatRoom} />
+        <Route path="/payments" component={Payments} />
         <Route component={NotFound} />
       </Switch>
     </AppLayout>

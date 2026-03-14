@@ -9,12 +9,14 @@ import { useGetProperty } from "@workspace/api-client-react";
 import { formatZMW } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { CallButton } from "@/components/CallOverlay";
+import { PaymentModal } from "@/components/PaymentModal";
 
 export default function PropertyDetail() {
   const [, params] = useRoute("/properties/:id");
   const id = params?.id ? parseInt(params.id) : 0;
   const [, navigate] = useLocation();
   const [chatLoading, setChatLoading] = useState(false);
+  const [payModal, setPayModal] = useState<{ type: string; description: string; amount?: number } | null>(null);
   
   const { data: property, isLoading, error } = useGetProperty(id, {
     query: { enabled: !!id }
@@ -257,8 +259,26 @@ export default function PropertyDetail() {
             </div>
 
             <div className="flex flex-col gap-3 mt-2">
-              <button className="w-full py-4 rounded-xl bg-primary text-primary-foreground font-semibold text-lg hover:bg-primary/90 transition-all hover:shadow-lg hover:shadow-primary/30 active:scale-[0.98]">
-                Book a Viewing
+              <button
+                onClick={() => setPayModal({
+                  type: "viewing_fee",
+                  description: `Viewing fee — ${property.title}`,
+                  amount: 50,
+                })}
+                className="w-full py-4 rounded-xl bg-primary text-primary-foreground font-semibold text-lg hover:bg-primary/90 transition-all hover:shadow-lg hover:shadow-primary/30 active:scale-[0.98]"
+              >
+                Book a Viewing — K50
+              </button>
+
+              <button
+                onClick={() => setPayModal({
+                  type: "deposit",
+                  description: `Security deposit — ${property.title}`,
+                  amount: property.price,
+                })}
+                className="w-full py-3 rounded-xl bg-accent/20 text-accent-foreground border border-accent/30 font-semibold hover:bg-accent/30 transition-colors"
+              >
+                Pay Deposit — {formatZMW(property.price)}
               </button>
               
               <div className="grid grid-cols-2 gap-3">
@@ -289,6 +309,17 @@ export default function PropertyDetail() {
         </div>
 
       </div>
+
+      {payModal && (
+        <PaymentModal
+          onClose={() => setPayModal(null)}
+          propertyId={id}
+          recipientName={property.landlordName || "Landlord"}
+          description={payModal.description}
+          presetAmount={payModal.amount}
+          type={payModal.type}
+        />
+      )}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import React from "react";
-import { Settings, ShieldCheck, Heart, Building, Receipt, LogOut, ChevronRight } from "lucide-react";
+import { Link } from "wouter";
+import { Settings, ShieldCheck, Heart, Building, Receipt, LogOut, ChevronRight, Wallet } from "lucide-react";
 import { useGetUserProfile } from "@workspace/api-client-react";
 import { Badge } from "@/components/ui/badge";
 
@@ -101,6 +102,9 @@ export default function Profile() {
             <MenuItem icon={<Heart />} label="Favorites & Saved Searches" />
           )}
           
+          <Link href="/payments" className="block">
+            <MenuItem icon={<Wallet />} label="Payment History" />
+          </Link>
           <MenuItem icon={<Receipt />} label="Payment Methods" />
           <MenuItem icon={<ShieldCheck />} label="Security & Verification" />
           <MenuItem icon={<Settings />} label="Preferences" />
