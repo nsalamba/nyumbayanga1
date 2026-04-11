@@ -1,0 +1,115 @@
+You are a senior full-stack developer.
+
+I am building a mobile-style housing platform called "Nyumba Yanga" (Housing made simple) focused on Zambia. The platform connects tenants directly with landlords, eliminates agents, and includes property listings, maps, messaging, services, and payments.
+
+The UI is already designed and includes:
+- Home dashboard with property cards (ZMW pricing)
+- Property listings page
+- Interactive map showing nearby schools, hospitals, malls
+- Services marketplace (cleaners, plumbers, builders)
+- Reels/video feed for property discovery
+- Landlord dashboard
+- Payment section
+
+Now I want you to help me COMPLETE the application into a production-ready system.
+
+In addition to all standard features, include a SPECIAL STUDENT DASHBOARD for university users.
+
+Build and explain the following step by step:
+
+1. AUTHENTICATION SYSTEM
+- User signup/login (roles: student, tenant, landlord, service provider)
+- JWT or session-based authentication
+- Role-based access control
+
+2. DATABASE DESIGN
+- Use PostgreSQL or MongoDB
+- Tables/collections:
+  Users (include role: student, landlord, tenant)
+  Properties
+  Bookings
+  Messages
+  Payments
+  Services
+  Universities
+- Relationships between users, properties, and bookings
+
+3. STUDENT DASHBOARD (VERY IMPORTANT)
+- Students can:
+  - Select their university
+  - View boarding houses near campus
+  - Filter by price (ZMW), distance, and amenities
+  - View verified student-friendly housing
+  - See distance to campus (map integration)
+  - Book accommodation
+  - View roommate options (optional feature)
+- Include a "Near Campus" filter powered by location
+- Highlight affordable housing options
+
+4. PROPERTY MANAGEMENT SYSTEM
+- Landlords can:
+  - Add properties
+  - Upload images/videos
+  - Set price (in ZMW)
+  - Tag properties as:
+    - Student housing
+    - Family housing
+    - Luxury housing
+- Tenants/students can:
+  - View details
+  - Save/favorite listings
+  - Book viewing
+
+5. MESSAGING SYSTEM
+- Real-time chat between tenant/student and landlord
+- Notifications for new messages
+
+6. MAP INTEGRATION
+- Use Google Maps API
+- Show:
+  Nearby schools/universities
+  Hospitals
+  Shopping malls
+- Display distance from property
+
+7. REELS / VIDEO FEATURE
+- Vertical scroll feed like TikTok
+- Property videos with:
+  Price (ZMW)
+  Location
+  “Book Viewing” button
+
+8. PAYMENTS SYSTEM
+- Integrate mobile money (MTN, Airtel Zambia)
+- Allow:
+  Rent payments
+  Deposits
+- Save transaction history
+
+9. SERVICES MARKETPLACE
+- Allow professionals to register (cleaners, plumbers, builders)
+- Booking system
+
+10. ADMIN DASHBOARD
+- View users, listings, payments
+- Verify landlords
+- Approve/reject properties
+- Moderate student housing listings
+
+11. SECURITY & VERIFICATION
+- ID verification for landlords
+- Fraud prevention
+- Data validation
+
+12. DEPLOYMENT
+- Frontend: Next.js on Vercel
+- Backend: Node.js on Railway/Render
+
+Important:
+- Explain everything step-by-step for learning
+- Use clean, beginner-friendly code
+- Focus on mobile-first design
+- Optimize for Zambia market
+
+Goal:
+Make Nyumba Yanga the go-to platform for student accommodation and housing in Zambia, starting with universities and expanding across Africa.
